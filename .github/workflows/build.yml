@@ -9,21 +9,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Setup Bun
-      uses: oven-sh/setup-bun@v2
-      with:
-        bun-version: latest
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
 
-    - name: Install dependencies
-      run: bun install
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
 
-    - name: Build
-      run: bun run build
+      - name: Install dependencies
+        run: pnpm install
 
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: dist
-        path: dist/
+      # Vite+ runs format, lint, and type checks in one pass.
+      - name: Check
+        run: pnpm exec vp check
+
+      - name: Test
+        run: pnpm exec vp test
+
+      - name: Build
+        run: pnpm exec vp build
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/

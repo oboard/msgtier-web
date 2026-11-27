@@ -1,15 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="ops-dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MsgTier WebUI Data Dashboard</title>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-</head>
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0e15" />
+    <title>MsgTier</title>
+    <meta
+      name="description"
+      content="MsgTier operations console — live mesh topology, peer health, and messaging for a decentralized P2P network."
+    />
+  </head>
   <body>
+    <!--
+      Apply the colour scheme before Vue mounts so the first paint matches the
+      resolved theme. Without this the page flashes the stylesheet default.
+      Kept inline and dependency-free on purpose.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("msgtier.theme");
+          var dark =
+            stored === "ops-dark" ||
+            (stored !== "ops-light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var theme = dark ? "ops-dark" : "ops-light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "ops-dark");
+        }
+      })();
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

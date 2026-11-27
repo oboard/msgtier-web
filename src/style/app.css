@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+ * Theming is DaisyUI's, and only DaisyUI's.
+ *
+ * Two custom themes are declared through the official `daisyui/theme` plugin.
+ * Built-in themes are also selectable at runtime because the plugin emits a
+ * `[data-theme="..."]` selector per theme — the app just swaps that attribute.
+ *
+ * This file contains NO component classes. Every button, input, badge, table,
+ * card, modal, and loading indicator is DaisyUI's; every colour, spacing, and
+ * layout utility is Tailwind's. Anything that looks like it needs custom CSS
+ * should be expressed as a utility chain in the template instead.
+ */
+@plugin "daisyui" {
+  themes:
+    ops-dark --default --prefersdark,
+    ops-light;
+}
+
+/* --------------------------------------------------------------- ops-dark ---
+ * Console surface: deep blue-black, teal primary, high information density.
+ */
+@plugin "daisyui/theme" {
+  name: "ops-dark";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: oklch(17.5% 0.019 258);
+  --color-base-200: oklch(14.2% 0.017 258);
+  --color-base-300: oklch(22.5% 0.024 258);
+  --color-base-content: oklch(93% 0.012 250);
+
+  --color-primary: oklch(76% 0.115 183);
+  --color-primary-content: oklch(19% 0.035 183);
+  --color-secondary: oklch(72% 0.13 258);
+  --color-secondary-content: oklch(17% 0.04 258);
+  --color-accent: oklch(74% 0.13 296);
+  --color-accent-content: oklch(17% 0.04 296);
+  --color-neutral: oklch(24% 0.022 258);
+  --color-neutral-content: oklch(90% 0.012 250);
+
+  --color-info: oklch(72% 0.13 250);
+  --color-info-content: oklch(17% 0.04 250);
+  --color-success: oklch(75% 0.15 162);
+  --color-success-content: oklch(18% 0.04 162);
+  --color-warning: oklch(82% 0.15 85);
+  --color-warning-content: oklch(20% 0.04 85);
+  --color-error: oklch(70% 0.17 15);
+  --color-error-content: oklch(18% 0.04 15);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* -------------------------------------------------------------- ops-light ---
+ * Same structure inverted, for wall displays and printing.
+ */
+@plugin "daisyui/theme" {
+  name: "ops-light";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97.5% 0.004 250);
+  --color-base-300: oklch(92% 0.008 250);
+  --color-base-content: oklch(21% 0.02 255);
+
+  --color-primary: oklch(52% 0.11 183);
+  --color-primary-content: oklch(98% 0.01 183);
+  --color-secondary: oklch(48% 0.15 258);
+  --color-secondary-content: oklch(98% 0.01 258);
+  --color-accent: oklch(48% 0.17 296);
+  --color-accent-content: oklch(98% 0.01 296);
+  --color-neutral: oklch(88% 0.008 250);
+  --color-neutral-content: oklch(25% 0.02 255);
+
+  --color-info: oklch(50% 0.16 250);
+  --color-info-content: oklch(98% 0.01 250);
+  --color-success: oklch(48% 0.13 162);
+  --color-success-content: oklch(98% 0.01 162);
+  --color-warning: oklch(55% 0.14 70);
+  --color-warning-content: oklch(99% 0.01 70);
+  --color-error: oklch(52% 0.19 15);
+  --color-error-content: oklch(98% 0.01 15);
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-mono:
+    ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas,
+    monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Numbers in a console must not shift as digits change. */
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-base-300) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-base-300);
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
